@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--bg4:#222230;--accent:#f97316;--accent2:#fb923c;--text:#f1f0ef;--text2:#9998a0;--text3:#5a5a65;--border:#2a2a38;--border2:#3a3a4a;--red:#ef4444}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.hidden{display:none!important}
+nav{background:rgba(10,10,15,0.95);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo{font-family:'Orbitron',monospace;font-size:18px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px}
+.logo span{color:var(--text);font-weight:400}
+.nav-links{display:flex;gap:4px}
+.nav-btn{background:none;border:none;color:var(--text2);padding:8px 14px;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;transition:all .2s}
+.nav-btn:hover{background:var(--bg3);color:var(--text)}
+.nav-badge{background:var(--accent);color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;margin-left:4px;font-weight:600}
+.hero{padding:64px 24px 48px;max-width:1100px;margin:0 auto;text-align:center}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);color:var(--accent2);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;margin-bottom:24px}
+.hero h1{font-family:'Orbitron',monospace;font-size:clamp(28px,5vw,52px);font-weight:700;line-height:1.15;margin-bottom:16px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--text2);font-size:17px;max-width:520px;margin:0 auto 32px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:12px 24px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-outline{background:none;color:var(--text);border:1px solid var(--border2);padding:12px 24px;border-radius:10px;font-size:15px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.stats-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-family:'Orbitron',monospace;font-size:20px;font-weight:600;color:var(--accent)}
+.stat-lbl{font-size:12px;color:var(--text3);margin-top:2px}
+.section{max-width:1100px;margin:0 auto;padding:40px 24px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+.section-title{font-family:'Orbitron',monospace;font-size:18px;font-weight:600}
+.filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.filter-tab{background:var(--bg2);border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.filter-tab:hover,.filter-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .25s}
+.product-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 32px rgba(249,115,22,0.15)}
+.product-img{width:100%;aspect-ratio:4/3;background:var(--bg3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.product-badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px}
+.product-body{padding:14px}
+.product-name{font-weight:500;font-size:15px;margin-bottom:4px}
+.product-cat{font-size:12px;color:var(--text3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:'Orbitron',monospace;font-size:16px;font-weight:600;color:var(--accent)}
+.btn-order{background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.3);color:var(--accent);padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-order:hover{background:var(--accent);color:#fff}
+.empty-state{text-align:center;padding:80px 24px;color:var(--text3);grid-column:1/-1}
+.empty-state div{font-size:48px;margin-bottom:16px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:32px}
+.modal h2{font-family:'Orbitron',monospace;font-size:20px;font-weight:600;margin-bottom:6px}
+.modal-sub{color:var(--text2);font-size:14px;margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;color:var(--text2);margin-bottom:6px;font-weight:500}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;transition:border .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group select option{background:var(--bg3)}
+.form-group textarea{resize:vertical;min-height:80px}
+.payment-toggle{display:flex;gap:8px}
+.pay-opt{flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;cursor:pointer;text-align:center;font-size:13px;transition:all .2s;background:var(--bg3);color:var(--text2)}
+.pay-opt.selected{border-color:var(--accent);background:rgba(249,115,22,0.1);color:var(--accent)}
+.form-check{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-size:13px;color:var(--text2);cursor:pointer}
+.form-check input{width:16px;height:16px;accent-color:var(--accent)}
+.modal-actions{display:flex;gap:10px}
+.btn-cancel{flex:1;background:none;border:1px solid var(--border2);color:var(--text2);padding:12px;border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px}
+.btn-submit{flex:2;background:var(--accent);color:#fff;border:none;padding:12px;border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500}
+.btn-submit:hover{background:var(--accent2)}
+.success-msg{text-align:center;padding:20px}
+.success-icon{font-size:48px;margin-bottom:12px}
+.success-msg h3{font-family:'Orbitron',monospace;margin-bottom:8px;color:var(--accent)}
+.success-msg p{color:var(--text2);font-size:14px}
+.admin-page{max-width:1100px;margin:0 auto;padding:32px 24px}
+.admin-login{max-width:380px;margin:80px auto;background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:36px;text-align:center}
+.admin-login h2{font-family:'Orbitron',monospace;margin-bottom:8px;font-size:20px}
+.admin-login p{color:var(--text2);font-size:14px;margin-bottom:24px}
+.admin-login input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:10px;font-size:14px;margin-bottom:12px;outline:none;font-family:'DM Sans',sans-serif;letter-spacing:2px;text-align:center}
+.admin-login input:focus{border-color:var(--accent)}
+.err-msg{color:var(--red);font-size:13px;margin-bottom:12px}
+.admin-tabs{display:flex;gap:6px;margin-bottom:28px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.admin-tab{background:none;border:none;color:var(--text2);padding:8px 18px;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500}
+.admin-tab.active{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}
+.admin-section-title{font-family:'Orbitron',monospace;font-size:16px;margin-bottom:20px;color:var(--accent)}
+.orders-table{width:100%;border-collapse:collapse;font-size:13px}
+.orders-table th{text-align:left;padding:10px 12px;color:var(--text3);font-weight:500;border-bottom:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.orders-table td{padding:12px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+.orders-table tr:hover td{background:var(--bg3)}
+.status-sel{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:6px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer}
+.btn-del{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif}
+.btn-del:hover{background:rgba(239,68,68,0.2)}
+.add-prod-form{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:24px}
+.prod-table{width:100%;border-collapse:collapse;font-size:13px}
+.prod-table th{text-align:left;padding:8px 12px;color:var(--text3);font-size:12px;font-weight:500;border-bottom:1px solid var(--border);text-transform:uppercase}
+.prod-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:28px}
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px}
+.stat-card-num{font-family:'Orbitron',monospace;font-size:24px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.stat-card-lbl{font-size:12px;color:var(--text3)}
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:32px 24px;text-align:center;margin-top:48px}
+footer p{color:var(--text3);font-size:13px;margin-bottom:6px}
+.no-orders{text-align:center;padding:48px;color:var(--text3)}
+.export-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;float:right;margin-bottom:12px}
+.export-btn:hover{border-color:var(--accent);color:var(--accent)}
+.inline-edit{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:6px;font-size:13px;font-family:'DM Sans',sans-serif;width:100%}
+.img-upload-box{width:100%;aspect-ratio:16/9;background:var(--bg);border:2px dashed var(--border2);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;margin-bottom:12px;overflow:hidden;position:relative}
+.img-upload-box:hover{border-color:var(--accent)}
+.img-upload-box img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.img-upload-box .upload-label{font-size:13px;color:var(--text3);text-align:center;pointer-events:none;z-index:1}
+.img-upload-box .upload-icon{font-size:28px;margin-bottom:6px;pointer-events:none;z-index:1}
+.thumb{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--bg3)}
+.thumb-placeholder{width:48px;height:48px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:22px}
+.loading-bar{text-align:center;padding:60px;color:var(--text3);grid-column:1/-1}
+.spinner{display:inline-block;width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🖨️ Print<span>Tachov</span></div>
+  <div class="nav-links">
+    <button class="nav-btn" onclick="showPage('home')">Produkty</button>
+    <button class="nav-btn" onclick="showPage('about')">O nás</button>
+    <button class="nav-btn hidden" id="adminNavBtn" onclick="showPage('admin')">Admin <span class="nav-badge" id="adminBadge">0</span></button>
+  </div>
+</nav>
+
+<div id="page-home">
+  <div class="hero">
+    <div class="hero-tag">📍 Pouze v Tachově &nbsp;·&nbsp; Osobní předání</div>
+    <h1>3D tisky přímo<br>z <em>Tachova</em></h1>
+    <p>Lokální 3D tiskárna. Vybereš, objednáš, domluvíme setkání. Žádné poštovné, žádné čekání.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'})">Procházet produkty</button>
+      <button class="btn-outline" onclick="showPage('about')">Jak to funguje</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num" id="statsProducts">–</div><div class="stat-lbl">produktů</div></div>
+    <div class="stat-item"><div class="stat-num" id="statsOrders">–</div><div class="stat-lbl">objednávek</div></div>
+    <div class="stat-item"><div class="stat-num">PLA/PETG</div><div class="stat-lbl">materiály</div></div>
+    <div class="stat-item"><div class="stat-num">Tachov</div><div class="stat-lbl">pouze zde</div></div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Katalog</div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterProducts('Vše',this)">Vše</button>
+        <button class="filter-tab" onclick="filterProducts('Doplňky',this)">Doplňky</button>
+        <button class="filter-tab" onclick="filterProducts('Dekorace',this)">Dekorace</button>
+        <button class="filter-tab" onclick="filterProducts('Nástroje',this)">Nástroje</button>
+        <button class="filter-tab" onclick="filterProducts('Hračky',this)">Hračky</button>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <div class="loading-bar"><div class="spinner"></div><br>Načítám produkty...</div>
+    </div>
+  </div>
+</div>
+
+<div id="page-about" class="hidden">
+  <div class="section" style="max-width:700px">
+    <div class="section-title" style="margin-bottom:24px">O nás</div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+      <h3 style="font-family:'Orbitron',monospace;font-size:16px;margin-bottom:12px;color:var(--accent)">Kdo jsme</h3>
+      <p style="color:var(--text2);line-height:1.8;font-size:15px">Jsme lokální nadšenci 3D tisku z Tachova. Tiskneme z kvalitních materiálů PLA a PETG. Všechno prodáváme osobně – žádné poštovné, žádné komplikace.</p>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px">
+      <h3 style="font-family:'Orbitron',monospace;font-size:16px;margin-bottom:16px;color:var(--accent)">Jak objednat?</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:14px;align-items:flex-start"><div style="background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0">1</div><div style="color:var(--text2);font-size:15px;padding-top:4px">Vyber produkt a klikni <strong style="color:var(--text)">Objednat</strong></div></div>
+        <div style="display:flex;gap:14px;align-items:flex-start"><div style="background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0">2</div><div style="color:var(--text2);font-size:15px;padding-top:4px">Vyplň formulář – jméno, email, místo a čas setkání</div></div>
+        <div style="display:flex;gap:14px;align-items:flex-start"><div style="background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0">3</div><div style="color:var(--text2);font-size:15px;padding-top:4px">Setkáme se v Tachově a předáme ti výtisk</div></div>
+        <div style="display:flex;gap:14px;align-items:flex-start"><div style="background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0">4</div><div style="color:var(--text2);font-size:15px;padding-top:4px">Zaplatíš hotově nebo digitálně (QR kód)</div></div>
+      </div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px">
+      <h3 style="font-family:'Orbitron',monospace;font-size:16px;margin-bottom:12px;color:var(--accent)">Kontakt</h3>
+      <p style="color:var(--text2);font-size:15px">📧 printtachov@email.cz</p>
+      <p style="color:var(--text2);font-size:15px;margin-top:8px">📍 Tachov, Plzeňský kraj</p>
+    </div>
+  </div>
+</div>
+
+<div id="page-admin" class="hidden">
+  <div id="adminLogin" class="admin-page">
+    <div class="admin-login">
+      <div style="font-size:36px;margin-bottom:12px">🔐</div>
+      <h2>Admin přístup</h2>
+      <p>Pouze pro správce stránky</p>
+      <input type="password" id="adminPassInput" placeholder="Heslo" onkeydown="if(event.key==='Enter')checkAdmin()">
+      <div class="err-msg hidden" id="adminErr">Nesprávné heslo</div>
+      <button class="btn-primary" style="width:100%" onclick="checkAdmin()">Přihlásit</button>
+    </div>
+  </div>
+  <div id="adminPanel" class="admin-page hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+      <div style="font-family:'Orbitron',monospace;font-size:22px;font-weight:700;color:var(--accent)">Admin panel</div>
+      <button style="background:none;border:1px solid var(--border2);color:var(--text2);padding:8px 16px;border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif" onclick="logoutAdmin()">Odhlásit</button>
+    </div>
+    <div class="stats-grid" id="adminStats"></div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('orders',this)">📦 Objednávky</button>
+      <button class="admin-tab" onclick="switchAdminTab('products',this)">🖨️ Produkty</button>
+    </div>
+    <div id="adminTabOrders"></div>
+    <div id="adminTabProducts" class="hidden"></div>
+  </div>
+</div>
+
+<footer>
+  <p style="font-size:16px;margin-bottom:4px">🖨️ PrintTachov</p>
+  <p>Lokální 3D tisk · Tachov, Plzeňský kraj</p>
+  <p style="margin-top:8px">© 2025 PrintTachov. Všechna práva vyhrazena.</p>
+</footer>
+
+<div class="modal-overlay hidden" id="orderModal">
+  <div class="modal">
+    <div id="orderFormContent">
+      <h2>Objednávka</h2>
+      <div class="modal-sub" id="orderModalSub"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Jméno *</label><input type="text" id="fJmeno" placeholder="Jan"></div>
+        <div class="form-group"><label>Příjmení *</label><input type="text" id="fPrijmeni" placeholder="Novák"></div>
+      </div>
+      <div class="form-group"><label>Email *</label><input type="email" id="fEmail" placeholder="jan@email.cz"></div>
+      <div class="form-group"><label>Telefon (volitelně)</label><input type="tel" id="fTelefon" placeholder="+420 777 888 999"></div>
+      <div class="form-row" style="grid-template-columns:2fr 1fr">
+        <div class="form-group"><label>Produkt</label><input type="text" id="fProdukt" readonly style="opacity:.7"></div>
+        <div class="form-group"><label>Množství</label><input type="number" id="fMnozstvi" value="1" min="1" max="20"></div>
+      </div>
+      <div class="form-group"><label>Místo setkání v Tachově *</label>
+        <select id="fMisto">
+          <option value="">-- vyber místo --</option>
+          <option>Centrum (náměstí)</option>
+          <option>Nádraží</option>
+          <option>Tesco Tachov</option>
+          <option>Jiné (upřesni v poznámce)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Datum setkání *</label><input type="date" id="fDatum"></div>
+        <div class="form-group"><label>Čas setkání *</label><input type="time" id="fCas"></div>
+      </div>
+      <div class="form-group">
+        <label>Způsob platby *</label>
+        <div class="payment-toggle">
+          <div class="pay-opt selected" id="payHotove" onclick="selectPayment('hotove')">💵 Hotově na místě</div>
+          <div class="pay-opt" id="payDigital" onclick="selectPayment('digital')">📱 Digitálně (QR)</div>
+        </div>
+      </div>
+      <div class="form-group"><label>Poznámka</label><textarea id="fPoznamka" placeholder="Barva, specifické požadavky..."></textarea></div>
+      <label class="form-check"><input type="checkbox" id="fSouhlas"> Souhlasím s podmínkami a rozumím, že objednávka je závazná</label>
+      <div id="orderErr" class="err-msg hidden"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Zrušit</button>
+        <button class="btn-submit" id="submitBtn" onclick="submitOrder()">Odeslat objednávku →</button>
+      </div>
+    </div>
+    <div id="orderSuccess" class="success-msg hidden">
+      <div class="success-icon">✅</div>
+      <h3>Objednávka odeslána!</h3>
+      <p id="successDetail"></p>
+      <br>
+      <button class="btn-primary" onclick="closeModal()">Zpět na produkty</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="imgFileInput" accept="image/*" style="display:none" onchange="handleImgUpload(event)">
+
+<script>
+const ADMIN_PASS = 'tachov3d2024';
+let currentFilter = 'Vše';
+let currentPayment = 'hotove';
+let newProductImg = '';
+let _products = [];
+let _orders = [];
+
+// ── STORAGE HELPERS ──────────────────────────────────────────
+async function loadData() {
+  try {
+    const pr = await window.storage.get('products', true);
+    _products = pr ? JSON.parse(pr.value) : [];
+  } catch(e) { _products = []; }
+  try {
+    const or = await window.storage.get('orders', true);
+    _orders = or ? JSON.parse(or.value) : [];
+  } catch(e) { _orders = []; }
+}
+
+async function saveProductsRemote() {
+  await window.storage.set('products', JSON.stringify(_products), true);
+}
+
+async function saveOrdersRemote() {
+  await window.storage.set('orders', JSON.stringify(_orders), true);
+}
+
+// ── PAGES ────────────────────────────────────────────────────
+function showPage(page) {
+  ['home','about','admin'].forEach(p => document.getElementById('page-'+p).classList.add('hidden'));
+  document.getElementById('page-'+page).classList.remove('hidden');
+  if(page === 'home') { renderProducts(); updateStats(); }
+  if(page === 'admin') {
+    if(sessionStorage.getItem('pt_admin')) {
+      document.getElementById('adminLogin').classList.add('hidden');
+      document.getElementById('adminPanel').classList.remove('hidden');
+      renderAdmin();
+    } else {
+      document.getElementById('adminLogin').classList.remove('hidden');
+      document.getElementById('adminPanel').classList.add('hidden');
+    }
+  }
+}
+
+function handleHash() { if(window.location.hash === '#admin') showPage('admin'); }
+window.addEventListener('hashchange', handleHash);
+
+// ── PRODUCTS ─────────────────────────────────────────────────
+function renderProducts(filter) {
+  filter = filter || currentFilter;
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'Vše' ? _products : _products.filter(p => p.cat === filter);
+  if(filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><div>🖨️</div><p>Žádné produkty zatím.<br>Správce brzy přidá nové tisky.</p></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" onclick="openOrder('${p.name.replace(/'/g,"\\'")}')">
+      <div class="product-img">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}">` : '<span style="font-size:48px;color:var(--text3)">📦</span>'}
+        <span class="product-badge">${p.cat}</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">${p.name}</div>
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-footer">
+          <div class="product-price">${p.price} Kč</div>
+          <button class="btn-order" onclick="event.stopPropagation();openOrder('${p.name.replace(/'/g,"\\'")}')">Objednat</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, el) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts(cat);
+}
+
+function updateStats() {
+  document.getElementById('statsProducts').textContent = _products.length;
+  document.getElementById('statsOrders').textContent = _orders.length;
+  const newOrd = _orders.filter(o => o.status === 'nova').length;
+  document.getElementById('adminBadge').textContent = newOrd;
+  if(newOrd > 0) document.getElementById('adminNavBtn').classList.remove('hidden');
+}
+
+// ── ORDER MODAL ───────────────────────────────────────────────
+function openOrder(productName) {
+  document.getElementById('fProdukt').value = productName;
+  document.getElementById('orderModalSub').textContent = 'Objednáváš: ' + productName;
+  document.getElementById('orderFormContent').classList.remove('hidden');
+  document.getElementById('orderSuccess').classList.add('hidden');
+  document.getElementById('orderErr').classList.add('hidden');
+  ['fJmeno','fPrijmeni','fEmail','fTelefon','fPoznamka'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fMnozstvi').value = 1;
+  document.getElementById('fMisto').value = '';
+  document.getElementById('fDatum').value = '';
+  document.getElementById('fCas').value = '';
+  document.getElementById('fSouhlas').checked = false;
+  selectPayment('hotove');
+  document.getElementById('orderModal').classList.remove('hidden');
+}
+
+function closeModal() { document.getElementById('orderModal').classList.add('hidden'); }
+
+function selectPayment(type) {
+  currentPayment = type;
+  document.getElementById('payHotove').classList.toggle('selected', type === 'hotove');
+  document.getElementById('payDigital').classList.toggle('selected', type === 'digital');
+}
+
+async function submitOrder() {
+  const err = document.getElementById('orderErr');
+  const jmeno = document.getElementById('fJmeno').value.trim();
+  const prijmeni = document.getElementById('fPrijmeni').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const misto = document.getElementById('fMisto').value;
+  const datum = document.getElementById('fDatum').value;
+  const cas = document.getElementById('fCas').value;
+  if(!jmeno||!prijmeni||!email||!misto||!datum||!cas) { err.textContent='Vyplň všechna povinná pole (*)'; err.classList.remove('hidden'); return; }
+  if(!email.includes('@')) { err.textContent='Zadej platný email'; err.classList.remove('hidden'); return; }
+  if(!document.getElementById('fSouhlas').checked) { err.textContent='Musíš souhlasit s podmínkami'; err.classList.remove('hidden'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Odesílám...'; btn.disabled = true;
+
+  const order = {
+    id: Date.now(),
+    datum_obj: new Date().toLocaleString('cs-CZ'),
+    jmeno, prijmeni, email,
+    telefon: document.getElementById('fTelefon').value,
+    produkt: document.getElementById('fProdukt').value,
+    mnozstvi: document.getElementById('fMnozstvi').value,
+    misto, setkani_datum: datum, setkani_cas: cas,
+    platba: currentPayment === 'hotove' ? 'Hotově' : 'Digitálně',
+    poznamka: document.getElementById('fPoznamka').value,
+    status: 'nova'
+  };
+
+  _orders.push(order);
+  await saveOrdersRemote();
+  updateStats();
+
+  btn.textContent = 'Odeslat objednávku →'; btn.disabled = false;
+  document.getElementById('adminNavBtn').classList.remove('hidden');
+  document.getElementById('orderFormContent').classList.add('hidden');
+  document.getElementById('orderSuccess').classList.remove('hidden');
+  document.getElementById('successDetail').textContent = `${jmeno} ${prijmeni}, setkáme se ${datum} v ${cas} — ${misto}. Potvrzení zašleme na ${email}.`;
+}
+
+// ── ADMIN ─────────────────────────────────────────────────────
+function checkAdmin() {
+  if(document.getElementById('adminPassInput').value === ADMIN_PASS) {
+    sessionStorage.setItem('pt_admin','1');
+    document.getElementById('adminLogin').classList.add('hidden');
+    document.getElementById('adminPanel').classList.remove('hidden');
+    document.getElementById('adminNavBtn').classList.remove('hidden');
+    renderAdmin();
+  } else {
+    document.getElementById('adminErr').classList.remove('hidden');
+  }
+}
+
+function logoutAdmin() {
+  sessionStorage.removeItem('pt_admin');
+  document.getElementById('adminLogin').classList.remove('hidden');
+  document.getElementById('adminPanel').classList.add('hidden');
+  document.getElementById('adminPassInput').value = '';
+  window.location.hash = '';
+  showPage('home');
+}
+
+function switchAdminTab(tab, el) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('adminTabOrders').classList.toggle('hidden', tab !== 'orders');
+  document.getElementById('adminTabProducts').classList.toggle('hidden', tab !== 'products');
+}
+
+function renderAdmin() {
+  const total = _orders.reduce((s,o) => { const p = _products.find(x => x.name === o.produkt); return s + (p ? p.price * (o.mnozstvi||1) : 0); }, 0);
+  const topProd = {}; _orders.forEach(o => { topProd[o.produkt] = (topProd[o.produkt]||0) + 1; });
+  const top = Object.entries(topProd).sort((a,b) => b[1]-a[1])[0];
+
+  document.getElementById('adminStats').innerHTML = `
+    <div class="stat-card"><div class="stat-card-num">${_orders.length}</div><div class="stat-card-lbl">Celkem objednávek</div></div>
+    <div class="stat-card"><div class="stat-card-num">${_orders.filter(o=>o.status==='nova').length}</div><div class="stat-card-lbl">Nové objednávky</div></div>
+    <div class="stat-card"><div class="stat-card-num">${total} Kč</div><div class="stat-card-lbl">Celkový příjem</div></div>
+    <div class="stat-card"><div class="stat-card-num" style="font-size:14px">${top ? top[0].split(' ').slice(0,2).join(' ') : '–'}</div><div class="stat-card-lbl">Nejprodávanější</div></div>
+  `;
+
+  const ordersEl = document.getElementById('adminTabOrders');
+  if(_orders.length === 0) {
+    ordersEl.innerHTML = '<div class="no-orders">📦<br><br>Žádné objednávky zatím</div>';
+  } else {
+    ordersEl.innerHTML = `
+      <button class="export-btn" onclick="exportCSV()">⬇ Exportovat CSV</button>
+      <div style="clear:both"></div>
+      <div style="overflow-x:auto">
+      <table class="orders-table">
+        <thead><tr><th>Datum</th><th>Jméno</th><th>Email</th><th>Produkt</th><th>Ks</th><th>Místo</th><th>Setkání</th><th>Platba</th><th>Stav</th><th></th></tr></thead>
+        <tbody>${_orders.map((o,i) => `<tr>
+          <td style="color:var(--text3);font-size:12px;white-space:nowrap">${o.datum_obj}</td>
+          <td style="color:var(--text);font-weight:500;white-space:nowrap">${o.jmeno} ${o.prijmeni}</td>
+          <td>${o.email}</td><td>${o.produkt}</td><td>${o.mnozstvi}</td><td>${o.misto}</td>
+          <td style="font-size:12px;white-space:nowrap">${o.setkani_datum}<br>${o.setkani_cas}</td>
+          <td>${o.platba}</td>
+          <td><select class="status-sel" onchange="changeStatus(${i},this.value)">
+            ${[['nova','Nová'],['potvrzena','Potvrzena'],['pripravena','Připravena'],['dokoncena','Dokončena'],['zrusena','Zrušena']].map(([k,v])=>`<option value="${k}"${o.status===k?' selected':''}>${v}</option>`).join('')}
+          </select></td>
+          <td><button class="btn-del" onclick="deleteOrder(${i})">✕</button></td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+
+  newProductImg = '';
+  document.getElementById('adminTabProducts').innerHTML = `
+    <div class="add-prod-form">
+      <div class="admin-section-title">Přidat produkt</div>
+      <div class="img-upload-box" onclick="document.getElementById('imgFileInput').click()" id="uploadBox">
+        <div class="upload-icon">📁</div>
+        <div class="upload-label">Klikni pro nahrání obrázku<br><span style="font-size:11px;color:var(--text3)">JPG, PNG, WEBP — max 2MB</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px">
+        <div class="form-group"><label>Název *</label><input type="text" id="pName" placeholder="Název produktu"></div>
+        <div class="form-group"><label>Cena (Kč) *</label><input type="number" id="pPrice" placeholder="99"></div>
+        <div class="form-group"><label>Kategorie</label><select id="pCat"><option>Doplňky</option><option>Dekorace</option><option>Nástroje</option><option>Hračky</option></select></div>
+      </div>
+      <div class="form-group"><label>Popis</label><input type="text" id="pDesc" placeholder="Krátký popis produktu"></div>
+      <button class="btn-primary" id="addProdBtn" onclick="addProduct()">+ Přidat produkt</button>
+    </div>
+    <div class="admin-section-title">Správa produktů</div>
+    ${_products.length === 0 ? '<div class="no-orders">Žádné produkty. Přidej první výše.</div>' : `
+    <div style="overflow-x:auto">
+    <table class="prod-table">
+      <thead><tr><th>Foto</th><th>Název</th><th>Kat.</th><th>Cena</th><th>Popis</th><th></th></tr></thead>
+      <tbody>${_products.map((p,i) => `<tr>
+        <td>${p.img ? `<img class="thumb" src="${p.img}">` : '<div class="thumb-placeholder">📦</div>'}</td>
+        <td><input class="inline-edit" value="${p.name}" onblur="editProduct(${i},'name',this.value)"></td>
+        <td style="color:var(--text3)">${p.cat}</td>
+        <td><input class="inline-edit" type="number" value="${p.price}" style="width:70px" onblur="editProduct(${i},'price',this.value)"> Kč</td>
+        <td><input class="inline-edit" value="${p.desc||''}" onblur="editProduct(${i},'desc',this.value)"></td>
+        <td><button class="btn-del" onclick="deleteProduct(${i})">✕</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`}
+  `;
+}
+
+function handleImgUpload(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  if(file.size > 2*1024*1024) { alert('Obrázek je příliš velký. Max 2MB.'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    newProductImg = ev.target.result;
+    const box = document.getElementById('uploadBox');
+    box.innerHTML = `<img src="${newProductImg}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:10px"><div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.6);color:#fff;font-size:11px;padding:3px 8px;border-radius:6px">Změnit</div>`;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+async function addProduct() {
+  const name = document.getElementById('pName').value.trim();
+  const price = parseInt(document.getElementById('pPrice').value);
+  if(!name || !price) { alert('Vyplň název a cenu'); return; }
+  const btn = document.getElementById('addProdBtn');
+  btn.textContent = 'Ukládám...'; btn.disabled = true;
+  _products.push({ id: Date.now(), name, cat: document.getElementById('pCat').value, price, desc: document.getElementById('pDesc').value, img: newProductImg });
+  await saveProductsRemote();
+  btn.textContent = '+ Přidat produkt'; btn.disabled = false;
+  renderAdmin(); renderProducts(); updateStats();
+}
+
+async function editProduct(i, field, val) {
+  _products[i][field] = field === 'price' ? parseInt(val)||0 : val;
+  await saveProductsRemote();
+}
+
+async function deleteProduct(i) {
+  if(!confirm('Smazat produkt?')) return;
+  _products.splice(i, 1);
+  await saveProductsRemote();
+  renderAdmin(); renderProducts(); updateStats();
+}
+
+async function changeStatus(i, val) {
+  _orders[i].status = val;
+  await saveOrdersRemote();
+  renderAdmin(); updateStats();
+}
+
+async function deleteOrder(i) {
+  if(!confirm('Smazat objednávku?')) return;
+  _orders.splice(i, 1);
+  await saveOrdersRemote();
+  renderAdmin(); updateStats();
+}
+
+function exportCSV() {
+  const header = ['Datum','Jmeno','Prijmeni','Email','Telefon','Produkt','Mnozstvi','Misto','Datum setkani','Cas','Platba','Status','Poznamka'];
+  const rows = _orders.map(o => [o.datum_obj,o.jmeno,o.prijmeni,o.email,o.telefon,o.produkt,o.mnozstvi,o.misto,o.setkani_datum,o.setkani_cas,o.platba,o.status,o.poznamka]);
+  const csv = [header,...rows].map(r => r.map(x => `"${(x||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv); a.download = 'objednavky.csv'; a.click();
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+(async () => {
+  await loadData();
+  renderProducts();
+  updateStats();
+  handleHash();
+})();
+</script>
+</body>
+</html>
